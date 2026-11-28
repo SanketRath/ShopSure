@@ -1,19 +1,44 @@
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+import json
+from pathlib import Path
 import secrets
 from typing import Annotated
 from uuid import uuid4
 
 from fastapi import Cookie, Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
-from pwdlib import PasswordHash
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="ShopSure API", version="0.2.0")
+app = FastAPI(
+    title="ShopSure API",
+    version="0.3.0",
+    openapi_tags=[
+        {"name": "Login", "description": "Account registration, sign-in, session, and sign-out."},
+        {"name": "Orders and Purchases", "description": "Cart, checkout, and customer order operations."},
+        {"name": "Others", "description": "Product catalog and service health endpoints."},
+    ],
+)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
-# Demo-only in-memory stores.
-USERS: dict[str, dict] = {}
+# Credentials persist in JSON; sessions, carts, orders, and inventory remain in memory.
+CREDENTIALS_PATH = Path(__file__).resolve().parent.parent / "data" / "credentials.json"
+
+def load_credentials() -> dict[str, dict]:
+    CREDENTIALS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if not CREDENTIALS_PATH.exists():
+        CREDENTIALS_PATH.write_text("[]\n", encoding="utf-8")
+    records = json.loads(CREDENTIALS_PATH.read_text(encoding="utf-8"))
+    return {str(record["id"]): record for record in records}
+
+def save_credentials() -> None:
+    CREDENTIALS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CREDENTIALS_PATH.write_text(
+        json.dumps(list(USERS.values()), indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+USERS: dict[str, dict] = load_credentials()
 CARTS: dict[str, dict[str, int]] = {}
 ORDERS: dict[str, dict] = {}
 SESSIONS: dict[str, dict] = {}
@@ -27,7 +52,6 @@ PRODUCTS = [
 ]
 SESSION_COOKIE = "shopsure_session"
 SESSION_DURATION = timedelta(hours=1)
-password_hasher = PasswordHash.recommended()
 
 class RegisterIn(BaseModel):
     name: str = Field(min_length=2, max_length=100)
@@ -77,41 +101,42 @@ def calculate_cart(user_id: str) -> dict:
         subtotal += Decimal(str(product["price"])) * quantity
     return {"items": items, "subtotal": float(subtotal), "item_count": sum(lines.values())}
 
-@app.get("/api/health", tags=["system"])
+@app.get("/api/health", tags=["Others"])
 def health_check():
     return {"status": "ok", "service": "shopsure-api"}
 
-@app.post("/api/auth/register", status_code=201, tags=["authentication"])
+@app.post("/api/auth/register", status_code=201, tags=["Login"])
 def register_account(payload: RegisterIn, response: Response):
     email = payload.email.strip().lower()
     if any(user["email"] == email for user in USERS.values()):
         raise HTTPException(status_code=409, detail="An account with this email already exists")
-    user = {"id": str(uuid4()), "name": payload.name.strip(), "email": email, "password_hash": password_hasher.hash(payload.password)}
+    user = {"id": str(uuid4()), "name": payload.name.strip(), "email": email, "password": payload.password}
     USERS[user["id"]] = user
+    save_credentials()
     create_session(user["id"], response)
     return {"user": public_user(user)}
 
-@app.post("/api/auth/login", tags=["authentication"])
+@app.post("/api/auth/login", tags=["Login"])
 def login_account(payload: LoginIn, response: Response):
     email = payload.email.strip().lower()
     user = next((item for item in USERS.values() if item["email"] == email), None)
-    if user is None or not password_hasher.verify(payload.password, user["password_hash"]):
+    if user is None or payload.password != user["password"]:
         raise HTTPException(status_code=401, detail="Email or password is incorrect")
     create_session(user["id"], response)
     return {"user": public_user(user)}
 
-@app.get("/api/auth/me", tags=["authentication"])
+@app.get("/api/auth/me", tags=["Login"])
 def read_my_profile(user: Annotated[dict, Depends(get_current_user)]):
     return public_user(user)
 
-@app.post("/api/auth/logout", status_code=204, tags=["authentication"])
+@app.post("/api/auth/logout", status_code=204, tags=["Login"])
 def logout_account(response: Response, session_id: Annotated[str | None, Cookie(alias=SESSION_COOKIE)] = None):
     if session_id:
         SESSIONS.pop(session_id, None)
     response.delete_cookie(SESSION_COOKIE, path="/")
     return None
 
-@app.get("/api/products", tags=["products"])
+@app.get("/api/products", tags=["Others"])
 def browse_products(q: str | None = None, category: str | None = None):
     products = PRODUCTS
     if q:
@@ -121,18 +146,18 @@ def browse_products(q: str | None = None, category: str | None = None):
         products = [p for p in products if p["category"].casefold() == category.casefold()]
     return products
 
-@app.get("/api/products/{product_id}", tags=["products"])
+@app.get("/api/products/{product_id}", tags=["Others"])
 def read_product(product_id: str):
     product = next((p for p in PRODUCTS if p["id"] == product_id), None)
     if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
     return product
 
-@app.get("/api/cart", tags=["cart"])
+@app.get("/api/cart", tags=["Orders and Purchases"])
 def read_cart(user: Annotated[dict, Depends(get_current_user)]):
     return calculate_cart(user["id"])
 
-@app.put("/api/cart/items/{product_id}", tags=["cart"])
+@app.put("/api/cart/items/{product_id}", tags=["Orders and Purchases"])
 def update_cart_item(product_id: str, payload: CartLineIn, user: Annotated[dict, Depends(get_current_user)]):
     product = next((p for p in PRODUCTS if p["id"] == product_id), None)
     if product is None:
@@ -142,7 +167,7 @@ def update_cart_item(product_id: str, payload: CartLineIn, user: Annotated[dict,
     CARTS.setdefault(user["id"], {})[product_id] = payload.quantity
     return calculate_cart(user["id"])
 
-@app.post("/api/cart/items/{product_id}", tags=["cart"])
+@app.post("/api/cart/items/{product_id}", tags=["Orders and Purchases"])
 def add_cart_item(product_id: str, payload: CartLineIn, user: Annotated[dict, Depends(get_current_user)]):
     product = next((p for p in PRODUCTS if p["id"] == product_id), None)
     if product is None:
@@ -154,12 +179,12 @@ def add_cart_item(product_id: str, payload: CartLineIn, user: Annotated[dict, De
     cart[product_id] = new_quantity
     return calculate_cart(user["id"])
 
-@app.delete("/api/cart/items/{product_id}", tags=["cart"])
+@app.delete("/api/cart/items/{product_id}", tags=["Orders and Purchases"])
 def delete_cart_item(product_id: str, user: Annotated[dict, Depends(get_current_user)]):
     CARTS.setdefault(user["id"], {}).pop(product_id, None)
     return calculate_cart(user["id"])
 
-@app.post("/api/checkout", status_code=201, tags=["checkout"])
+@app.post("/api/checkout", status_code=201, tags=["Orders and Purchases"])
 def place_demo_order(payload: CheckoutIn, user: Annotated[dict, Depends(get_current_user)]):
     cart = CARTS.get(user["id"], {})
     if not cart:
@@ -180,11 +205,11 @@ def place_demo_order(payload: CheckoutIn, user: Annotated[dict, Depends(get_curr
     CARTS[user["id"]] = {}
     return {key: value for key, value in order.items() if key != "user_id"}
 
-@app.get("/api/orders", tags=["orders"])
+@app.get("/api/orders", tags=["Orders and Purchases"])
 def list_my_orders(user: Annotated[dict, Depends(get_current_user)]):
     return [{key: value for key, value in order.items() if key != "user_id"} for order in ORDERS.values() if order["user_id"] == user["id"]]
 
-@app.get("/api/orders/{order_id}", tags=["orders"])
+@app.get("/api/orders/{order_id}", tags=["Orders and Purchases"])
 def read_my_order(order_id: str, user: Annotated[dict, Depends(get_current_user)]):
     order = ORDERS.get(order_id)
     if order is None or order["user_id"] != user["id"]:

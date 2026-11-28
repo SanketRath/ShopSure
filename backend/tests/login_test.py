@@ -35,8 +35,8 @@ def test_register_with_valid_credentials(client):
     assert client.get("/api/auth/me").json()["email"] == "taylor@example.com"
 
     stored_user = next(iter(main.USERS.values()))
-    assert stored_user["password_hash"] != "correct-horse-7"
-    assert main.password_hasher.verify("correct-horse-7", stored_user["password_hash"])
+    assert stored_user["password"] == "correct-horse-7"
+    assert "password" not in response.json()["user"]
 
     duplicate = client.post("/api/auth/register", json={
         "name": "Taylor Reed",

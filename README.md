@@ -1,10 +1,10 @@
 # ShopSure
 
-A multi-page shopping demo for a software testing project. It has a React storefront, a FastAPI API, session-cookie login, hashed passwords, product browsing, cart management, simulated checkout, and order history.
+A multi-page shopping demo for a software testing project. It has a React storefront, a FastAPI API, session-cookie login, plaintext JSON credential storage, product browsing, cart management, simulated checkout, and order history.
 
 ## Current phase
 
-**Users, sessions, carts, and orders are held in temporary in-memory stores**, so they reset when the API process restarts. This project has no database connection. Passwords are never stored as plain text: the demo hashes them with Argon2. Login uses a random, server-side session ID in an HttpOnly cookie; sessions expire after one hour.
+Login credentials (ID/email, name, and password) are stored as plain text in `backend/data/credentials.json`, as requested for this coursework demo. Sessions, carts, orders, and product stock remain in memory and reset when the API process restarts. The project has no database connection. Login uses a random, server-side session ID in an HttpOnly cookie; sessions expire after one hour.
 
 The checkout is a sample transaction only. It does not connect to a payment provider or accept card numbers.
 
@@ -21,6 +21,8 @@ uvicorn app.main:app --reload
 ```
 
 Interactive API docs: http://localhost:8000/docs
+
+The Swagger UI groups routes under **Login**, **Orders and Purchases**, and **Others**.
 
 ### Frontend (second terminal)
 
@@ -51,4 +53,4 @@ Open the local Vite URL printed in the terminal. The API defaults to http://loca
 - `POST /api/checkout`, `GET /api/orders`, `GET /api/orders/{order_id}`
 - `GET /api/health`
 
-Tests live in `backend/tests` and use pytest.
+The project’s two selected testing modules are **Login** and **Orders and Purchases**. Website manual cases are listed in `docs/manual-test-cases.md`. API tests live in `backend/tests` and use pytest. Selenium browser tests and setup instructions are in `automation/`.
