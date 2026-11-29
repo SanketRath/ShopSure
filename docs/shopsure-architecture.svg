@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">ShopSure conceptual architecture</title>
+  <desc id="desc">A browser running the React ShopSure storefront communicates with a FastAPI backend through HTTP JSON API calls and a session cookie. The API persists credentials in a JSON file and keeps sessions, cart, orders, and inventory in memory.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f8ff"/><stop offset="1" stop-color="#edf5f7"/></linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#132b4a"/><stop offset="1" stop-color="#244c70"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#12314a" flood-opacity=".12"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#3f7193"/></marker>
+    <marker id="arrowBoth" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#3f7193"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172b43}.title{font-size:38px;font-weight:750;letter-spacing:-.7px}.subtitle{font-size:17px;fill:#5b6c7e}.zone{font-size:14px;font-weight:700;letter-spacing:1.6px;fill:#61768c}.cardTitle{font-size:23px;font-weight:700}.body{font-size:16px;fill:#43586f}.small{font-size:13px;fill:#64778b}.tag{font-size:13px;font-weight:700;letter-spacing:.4px}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" rx="0" fill="url(#bg)"/>
+  <circle cx="1460" cy="75" r="150" fill="#dceaf2" opacity=".45"/><circle cx="120" cy="900" r="190" fill="#e1edf4" opacity=".55"/>
+  <text x="70" y="76" class="title">ShopSure · Conceptual Architecture</text>
+  <text x="72" y="111" class="subtitle">React storefront · FastAPI service · JSON credentials · in-memory shopping state</text>
+
+  <text x="76" y="183" class="zone">USER EXPERIENCE</text>
+  <text x="622" y="183" class="zone">APPLICATION SERVICE</text>
+  <text x="1260" y="183" class="zone">DATA</text>
+
+  <!-- browser and React app -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="212" width="450" height="585" rx="20" fill="#fff"/>
+    <path d="M90 212h410a20 20 0 0 1 20 20v45H70v-45a20 20 0 0 1 20-20" fill="url(#navy)"/>
+    <circle cx="99" cy="237" r="5" fill="#f1a58e"/><circle cx="119" cy="237" r="5" fill="#f4d184"/><circle cx="139" cy="237" r="5" fill="#8ec6ad"/>
+    <rect x="170" y="225" width="285" height="24" rx="12" fill="#ffffff" opacity=".14"/><text x="187" y="242" font-size="12" fill="#fff">localhost · ShopSure Store</text>
+  </g>
+  <rect x="104" y="285" width="382" height="75" rx="14" fill="#edf5fb" stroke="#d7e5ef"/>
+  <text x="128" y="319" class="cardTitle">ShopSure Website</text><text x="128" y="343" class="small">React · React Router · Vite</text>
+  <text x="105" y="402" class="zone">PAGES</text>
+  <g font-size="15" font-weight="600">
+    <rect x="104" y="420" width="174" height="47" rx="11" fill="#f8fafc" stroke="#dbe5ee"/><text x="124" y="450">Home &amp; Products</text>
+    <rect x="296" y="420" width="190" height="47" rx="11" fill="#f8fafc" stroke="#dbe5ee"/><text x="317" y="450">Login &amp; Register</text>
+    <rect x="104" y="480" width="174" height="47" rx="11" fill="#f8fafc" stroke="#dbe5ee"/><text x="124" y="510">Shopping Cart</text>
+    <rect x="296" y="480" width="190" height="47" rx="11" fill="#f8fafc" stroke="#dbe5ee"/><text x="317" y="510">Checkout</text>
+    <rect x="104" y="540" width="382" height="47" rx="11" fill="#f8fafc" stroke="#dbe5ee"/><text x="124" y="570">Order Confirmation &amp; History</text>
+  </g>
+  <rect x="104" y="618" width="382" height="76" rx="12" fill="#fff8e9" stroke="#f0dfb8"/>
+  <text x="124" y="648" class="tag" fill="#8d6415">BROWSER SESSION</text><text x="124" y="674" class="body">HttpOnly session cookie sent with API requests</text>
+  <rect x="104" y="716" width="382" height="50" rx="12" fill="#f1f5f9"/><text x="124" y="747" class="small">User interacts with pages in a web browser</text>
+
+  <!-- API connection -->
+  <path d="M520 455 C560 455 560 455 606 455" stroke="#3f7193" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M606 484 C562 484 562 484 520 484" stroke="#8ba8bd" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="526" y="394" width="90" height="48" rx="10" fill="#fff" stroke="#d9e4eb"/><text x="543" y="414" class="tag">HTTP</text><text x="540" y="433" class="small">JSON + cookie</text>
+
+  <!-- FastAPI backend -->
+  <g filter="url(#shadow)">
+    <rect x="630" y="212" width="500" height="585" rx="20" fill="#fff"/>
+    <rect x="630" y="212" width="500" height="82" rx="20" fill="url(#navy)"/>
+    <path d="M630 274h500v20H630z" fill="url(#navy)"/>
+    <text x="666" y="252" font-size="25" font-weight="700" fill="#fff">FastAPI Backend</text>
+    <text x="667" y="276" font-size="14" fill="#d5e5f1">Python · REST endpoints · session cookie auth</text>
+  </g>
+  <text x="666" y="333" class="zone">SWAGGER API GROUPS</text>
+  <rect x="666" y="352" width="428" height="101" rx="14" fill="#eef5fb" stroke="#d6e4ef"/>
+  <rect x="684" y="369" width="8" height="66" rx="4" fill="#4282a8"/>
+  <text x="711" y="384" class="cardTitle">Login</text><text x="711" y="410" class="body">Register · Sign in · Profile · Sign out</text><text x="711" y="433" class="small">/api/auth/*</text>
+  <rect x="666" y="466" width="428" height="123" rx="14" fill="#eff8f4" stroke="#d6e9df"/>
+  <rect x="684" y="484" width="8" height="86" rx="4" fill="#4d9977"/>
+  <text x="711" y="500" class="cardTitle">Orders and Purchases</text><text x="711" y="527" class="body">Cart · Checkout · Order history</text><text x="711" y="552" class="small">/api/cart/* · /api/checkout · /api/orders/*</text>
+  <rect x="666" y="602" width="428" height="82" rx="14" fill="#f7f3fb" stroke="#e4dced"/>
+  <rect x="684" y="618" width="8" height="50" rx="4" fill="#8c73a6"/>
+  <text x="711" y="635" class="cardTitle">Others</text><text x="711" y="661" class="body">Product catalog · Health check</text>
+  <rect x="666" y="701" width="428" height="64" rx="12" fill="#f1f5f9"/><text x="688" y="729" class="tag">BUSINESS LOGIC</text><text x="688" y="751" class="small">Validation · stock checks · totals · order creation</text>
+
+  <!-- data connections -->
+  <path d="M1130 440 C1170 440 1174 440 1213 440" stroke="#3f7193" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1213 468 C1175 468 1170 468 1130 468" stroke="#8ba8bd" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="1143" y="414" class="small">read / write</text>
+  <path d="M1130 657 C1171 657 1173 657 1213 657" stroke="#3f7193" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1213 685 C1175 685 1170 685 1130 685" stroke="#8ba8bd" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="1147" y="631" class="small">runtime state</text>
+
+  <!-- persistent JSON credentials -->
+  <g filter="url(#shadow)">
+    <rect x="1235" y="330" width="300" height="220" rx="18" fill="#fff"/>
+    <rect x="1235" y="330" width="300" height="58" rx="18" fill="#eaf2f7"/><path d="M1235 370h300v18h-300z" fill="#eaf2f7"/>
+  </g>
+  <path d="M1270 410h38l15 16v66h-53z" fill="#fff" stroke="#6d8ba2" stroke-width="2"/><path d="M1308 410v17h15" fill="none" stroke="#6d8ba2" stroke-width="2"/>
+  <text x="1340" y="423" class="cardTitle">credentials.json</text><text x="1340" y="449" class="small">Persistent file</text>
+  <text x="1270" y="513" class="body">User ID · name · email · password</text>
+  <rect x="1270" y="527" width="228" height="1" fill="#e1e8ee"/><text x="1270" y="543" font-size="12" fill="#9a5c32">Passwords are stored as plaintext</text>
+
+  <!-- in-memory state -->
+  <g filter="url(#shadow)"><rect x="1235" y="592" width="300" height="224" rx="18" fill="#fff"/></g>
+  <rect x="1235" y="592" width="300" height="58" rx="18" fill="#e9f5ef"/><path d="M1235 632h300v18h-300z" fill="#e9f5ef"/>
+  <text x="1265" y="628" class="cardTitle">In-Memory State</text>
+  <g class="body">
+    <circle cx="1275" cy="684" r="5" fill="#4d9977"/><text x="1292" y="690">Sessions</text>
+    <circle cx="1275" cy="718" r="5" fill="#4d9977"/><text x="1292" y="724">Shopping carts</text>
+    <circle cx="1275" cy="752" r="5" fill="#4d9977"/><text x="1292" y="758">Orders</text>
+    <circle cx="1275" cy="786" r="5" fill="#4d9977"/><text x="1292" y="792">Product stock</text>
+  </g>
+
+  <!-- testing lane -->
+  <rect x="70" y="844" width="1465" height="92" rx="18" fill="#fff" stroke="#d9e5ed" stroke-width="1.5"/>
+  <rect x="92" y="866" width="170" height="48" rx="12" fill="#fff3e8" stroke="#f0dfd0"/>
+  <text x="114" y="896" class="tag" fill="#9a5e2d">TESTING LANE</text>
+  <text x="292" y="884" class="cardTitle">Selenium WebDriver</text>
+  <text x="292" y="910" class="body">Automated browser checks drive the same website flows as a user.</text>
+  <path d="M610 890 H825" stroke="#c0804c" stroke-width="3" stroke-dasharray="8 7" fill="none" marker-end="url(#arrow)"/>
+  <text x="850" y="884" class="cardTitle">Manual Testing</text>
+  <text x="850" y="910" class="body">People perform the documented Login and Purchase cases in the browser.</text>
+
+  <text x="70" y="972" class="small">No database · No JWT · Checkout is simulated · User credentials persist in JSON; other state resets when the API restarts</text>
+</svg>

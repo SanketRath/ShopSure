@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120" role="img" aria-labelledby="title desc">
+  <title id="title">ShopSure cart and checkout workflow</title>
+  <desc id="desc">A conceptual flowchart showing product selection, adding to cart, cart review, checkout validation, simulated order placement, and confirmation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#61758a"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#1a3047}.title{font-size:32px;font-weight:750}.section{font-size:17px;font-weight:750;letter-spacing:.8px}.label{font-size:16px;font-weight:650}.sub{font-size:13px;fill:#5d7084}.small{font-size:13px;font-weight:650;fill:#61758a}.node{stroke-width:2}.arrow{stroke:#71869a;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.success{stroke:#478065;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.error{stroke:#b8665e;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1400" height="1120" fill="#ffffff"/>
+  <text x="700" y="58" text-anchor="middle" class="title">ShopSure · Cart and Checkout Workflow</text>
+
+  <!-- Main flow -->
+  <rect x="510" y="90" width="380" height="62" rx="16" fill="#f3f7fb" stroke="#cad8e5" class="node"/>
+  <text x="700" y="128" text-anchor="middle" class="label">Browse products and choose an item</text>
+  <path d="M700 152 V181" class="arrow"/>
+
+  <rect x="510" y="181" width="380" height="62" rx="16" fill="#f3f7fb" stroke="#cad8e5" class="node"/>
+  <text x="700" y="207" text-anchor="middle" class="label">Add the item to the cart</text>
+  <text x="700" y="229" text-anchor="middle" class="sub">Choose a quantity</text>
+  <path d="M700 243 V272" class="arrow"/>
+
+  <polygon points="700,272 835,332 700,392 565,332" fill="#fff9ec" stroke="#e6d3aa" class="node"/>
+  <text x="700" y="327" text-anchor="middle" class="label">Quantity available?</text>
+  <text x="700" y="350" text-anchor="middle" class="sub">Check current stock</text>
+  <path d="M835 332 H1020 V361" class="error"/>
+  <text x="875" y="320" class="small" fill="#a65d56">No</text>
+  <rect x="930" y="361" width="250" height="66" rx="14" fill="#fff3f1" stroke="#e3b8b3" class="node"/>
+  <text x="1055" y="389" text-anchor="middle" class="label">Show stock message</text>
+  <text x="1055" y="411" text-anchor="middle" class="sub">Choose another quantity or item</text>
+  <path d="M1055 361 V122 H890" class="error"/>
+
+  <path d="M700 392 V421" class="success"/>
+  <text x="712" y="412" class="small" fill="#478065">Yes</text>
+  <rect x="510" y="421" width="380" height="62" rx="16" fill="#eef8f1" stroke="#c2ddca" class="node"/>
+  <text x="700" y="447" text-anchor="middle" class="label">Item added to cart</text>
+  <text x="700" y="469" text-anchor="middle" class="sub">Cart count and subtotal update</text>
+  <path d="M700 483 V512" class="arrow"/>
+
+  <rect x="510" y="512" width="380" height="70" rx="16" fill="#f3f7fb" stroke="#cad8e5" class="node"/>
+  <text x="700" y="541" text-anchor="middle" class="label">Review and manage the cart</text>
+  <text x="700" y="565" text-anchor="middle" class="sub">Change quantities or remove items</text>
+  <path d="M700 582 V611" class="arrow"/>
+
+  <polygon points="700,611 830,666 700,721 570,666" fill="#fff9ec" stroke="#e6d3aa" class="node"/>
+  <text x="700" y="661" text-anchor="middle" class="label">Cart has items?</text>
+  <text x="700" y="683" text-anchor="middle" class="sub">After cart changes</text>
+  <path d="M830 666 H1045 V700" class="arrow"/>
+  <text x="872" y="654" class="small">Yes</text>
+  <rect x="920" y="700" width="250" height="67" rx="14" fill="#f3f7fb" stroke="#cad8e5" class="node"/>
+  <text x="1045" y="729" text-anchor="middle" class="label">Proceed to checkout</text>
+  <text x="1045" y="751" text-anchor="middle" class="sub">Enter shipping and payment choice</text>
+  <path d="M1045 767 V794 H700 V819" class="arrow"/>
+
+  <path d="M570 666 H355 V700" class="error"/>
+  <text x="500" y="654" class="small" fill="#a65d56">No</text>
+  <rect x="230" y="700" width="250" height="67" rx="14" fill="#fff8eb" stroke="#ead9b5" class="node"/>
+  <text x="355" y="729" text-anchor="middle" class="label">Cart is empty</text>
+  <text x="355" y="751" text-anchor="middle" class="sub">Return to browsing</text>
+  <path d="M355 700 V122 H510" class="arrow"/>
+
+  <!-- Checkout and confirmation -->
+  <rect x="510" y="819" width="380" height="62" rx="16" fill="#f3f7fb" stroke="#cad8e5" class="node"/>
+  <text x="700" y="845" text-anchor="middle" class="label">Enter shipping details and choose payment</text>
+  <text x="700" y="867" text-anchor="middle" class="sub">Card or cash on delivery</text>
+  <path d="M700 881 V905" class="arrow"/>
+  <polygon points="700,905 820,954 700,1003 580,954" fill="#fff9ec" stroke="#e6d3aa" class="node"/>
+  <text x="700" y="950" text-anchor="middle" class="label">Required details complete?</text>
+  <text x="700" y="972" text-anchor="middle" class="sub">Check before placing order</text>
+  <path d="M820 954 H980" class="error"/>
+  <text x="868" y="942" class="small" fill="#a65d56">No</text>
+  <rect x="980" y="921" width="300" height="66" rx="14" fill="#fff3f1" stroke="#e3b8b3" class="node"/>
+  <text x="1130" y="949" text-anchor="middle" class="label">Show message to complete details</text>
+  <text x="1130" y="971" text-anchor="middle" class="sub">User corrects the form</text>
+  <path d="M1130 921 V850 H890" class="arrow"/>
+  <text x="966" y="838" class="small">Correct and resubmit</text>
+  <path d="M700 1003 V1030" class="success"/>
+  <text x="713" y="1022" class="small" fill="#478065">Yes</text>
+  <rect x="510" y="1030" width="380" height="62" rx="16" fill="#eef8f1" stroke="#c2ddca" class="node"/>
+  <text x="700" y="1056" text-anchor="middle" class="label">Order confirmed</text>
+  <text x="700" y="1078" text-anchor="middle" class="sub">Sample transaction; cart clears and stock updates</text>
+</svg>

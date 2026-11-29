@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">ShopSure account validation workflow</title>
+  <desc id="desc">A white-background flowchart with separate account registration and login paths, their validation checks, success, and error outcomes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#61758a"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#1a3047}.title{font-size:32px;font-weight:750}.section{font-size:18px;font-weight:750;letter-spacing:.7px}.label{font-size:16px;font-weight:650}.sub{font-size:13px;fill:#5d7084}.small{font-size:13px;font-weight:650;fill:#61758a}.node{stroke-width:2}.arrow{stroke:#71869a;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.successArrow{stroke:#478065;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.errorArrow{stroke:#b8665e;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1400" height="900" fill="#ffffff"/>
+  <text x="700" y="62" text-anchor="middle" class="title">ShopSure · Account Validation Workflow</text>
+  <rect x="535" y="96" width="330" height="58" rx="18" fill="#f3f7fb" stroke="#cad8e5" class="node"/>
+  <text x="700" y="132" text-anchor="middle" class="label">User opens the account page</text>
+
+  <path d="M700 154 V188 H355 V215" class="arrow"/>
+  <path d="M700 188 H1045 V215" class="arrow"/>
+
+  <!-- Registration lane -->
+  <rect x="55" y="215" width="600" height="625" rx="22" fill="#fbfdff" stroke="#d7e3ec" stroke-width="2"/>
+  <rect x="55" y="215" width="600" height="58" rx="22" fill="#eaf3fa"/>
+  <path d="M55 251 H655 V273 H55z" fill="#eaf3fa"/>
+  <text x="355" y="252" text-anchor="middle" class="section">REGISTER A NEW ACCOUNT</text>
+
+  <rect x="190" y="295" width="330" height="67" rx="14" fill="#fff" stroke="#cbd9e5" class="node"/>
+  <text x="355" y="323" text-anchor="middle" class="label">Enter name, email, and password</text>
+  <text x="355" y="345" text-anchor="middle" class="sub">Choose a new email address</text>
+  <path d="M355 362 V390" class="arrow"/>
+
+  <rect x="190" y="390" width="330" height="67" rx="14" fill="#fff" stroke="#cbd9e5" class="node"/>
+  <text x="355" y="418" text-anchor="middle" class="label">Check the entered details</text>
+  <text x="355" y="440" text-anchor="middle" class="sub">Required fields · valid email · password length</text>
+  <path d="M355 457 V488" class="arrow"/>
+
+  <polygon points="355,488 465,544 355,600 245,544" fill="#fff9ec" stroke="#e6d3aa" class="node"/>
+  <text x="355" y="540" text-anchor="middle" class="label">Details valid?</text>
+  <text x="355" y="562" text-anchor="middle" class="sub">Email and password rules</text>
+  <path d="M465 544 H535 V621" class="errorArrow"/>
+  <text x="484" y="532" class="small" fill="#a65d56">No</text>
+  <rect x="448" y="621" width="170" height="76" rx="14" fill="#fff3f1" stroke="#e3b8b3" class="node"/>
+  <text x="533" y="653" text-anchor="middle" class="label">Show validation</text>
+  <text x="533" y="675" text-anchor="middle" class="sub">message; correct fields</text>
+  <path d="M533 621 V419 H520" class="errorArrow"/>
+
+  <path d="M355 600 V624" class="successArrow"/>
+  <text x="367" y="618" class="small" fill="#478065">Yes</text>
+  <rect x="190" y="624" width="330" height="67" rx="14" fill="#fff" stroke="#cbd9e5" class="node"/>
+  <text x="355" y="652" text-anchor="middle" class="label">Check whether email is already used</text>
+  <text x="355" y="674" text-anchor="middle" class="sub">Look for a matching account</text>
+  <path d="M355 691 V714" class="arrow"/>
+
+  <polygon points="355,714 445,758 355,802 265,758" fill="#fff9ec" stroke="#e6d3aa" class="node"/>
+  <text x="355" y="754" text-anchor="middle" class="label">Email already used?</text>
+  <path d="M265 758 H145 V788" class="errorArrow"/>
+  <text x="215" y="746" class="small" fill="#a65d56">Yes</text>
+  <rect x="75" y="788" width="190" height="38" rx="12" fill="#fff3f1" stroke="#e3b8b3" class="node"/>
+  <text x="170" y="813" text-anchor="middle" class="label">Show duplicate error</text>
+  <path d="M445 758 H555 V788" class="successArrow"/>
+  <text x="470" y="746" class="small" fill="#478065">No</text>
+  <rect x="455" y="780" width="175" height="54" rx="12" fill="#eef8f1" stroke="#c2ddca" class="node"/>
+  <text x="542" y="803" text-anchor="middle" class="label">Account created</text>
+  <text x="542" y="823" text-anchor="middle" class="sub">User signed in</text>
+
+  <!-- Login lane -->
+  <rect x="745" y="215" width="600" height="625" rx="22" fill="#fcfbff" stroke="#e1d9eb" stroke-width="2"/>
+  <rect x="745" y="215" width="600" height="58" rx="22" fill="#f3eef8"/>
+  <path d="M745 251 H1345 V273 H745z" fill="#f3eef8"/>
+  <text x="1045" y="252" text-anchor="middle" class="section">LOGIN TO AN EXISTING ACCOUNT</text>
+
+  <rect x="880" y="295" width="330" height="67" rx="14" fill="#fff" stroke="#d8cfe3" class="node"/>
+  <text x="1045" y="323" text-anchor="middle" class="label">Enter email and password</text>
+  <text x="1045" y="345" text-anchor="middle" class="sub">Use the details from your account</text>
+  <path d="M1045 362 V390" class="arrow"/>
+
+  <rect x="880" y="390" width="330" height="67" rx="14" fill="#fff" stroke="#d8cfe3" class="node"/>
+  <text x="1045" y="418" text-anchor="middle" class="label">Find the account and check password</text>
+  <text x="1045" y="440" text-anchor="middle" class="sub">Compare with saved account details</text>
+  <path d="M1045 457 V488" class="arrow"/>
+
+  <polygon points="1045,488 1155,544 1045,600 935,544" fill="#fff9ec" stroke="#e6d3aa" class="node"/>
+  <text x="1045" y="540" text-anchor="middle" class="label">Details match?</text>
+  <text x="1045" y="562" text-anchor="middle" class="sub">Email exists and password is correct</text>
+  <path d="M1155 544 H1225 V621" class="errorArrow"/>
+  <text x="1174" y="532" class="small" fill="#a65d56">No</text>
+  <rect x="1138" y="621" width="170" height="76" rx="14" fill="#fff3f1" stroke="#e3b8b3" class="node"/>
+  <text x="1223" y="653" text-anchor="middle" class="label">Show login error</text>
+  <text x="1223" y="675" text-anchor="middle" class="sub">Try again with valid details</text>
+  <path d="M1223 621 V419 H1210" class="errorArrow"/>
+
+  <path d="M1045 600 V698" class="successArrow"/>
+  <text x="1057" y="618" class="small" fill="#478065">Yes</text>
+  <rect x="880" y="698" width="330" height="95" rx="16" fill="#eef8f1" stroke="#c2ddca" class="node"/>
+  <text x="1045" y="735" text-anchor="middle" class="label">Login successful</text>
+  <text x="1045" y="759" text-anchor="middle" class="sub">User can continue shopping</text>
+  <text x="1045" y="780" text-anchor="middle" class="sub">and access their cart and orders</text>
+</svg>
