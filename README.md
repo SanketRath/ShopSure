@@ -53,4 +53,5 @@ Open the local Vite URL printed in the terminal. The API defaults to http://loca
 - `POST /api/checkout`, `GET /api/orders`, `GET /api/orders/{order_id}`
 - `GET /api/health`
 
-The project’s two selected testing modules are **Login** and **Orders and Purchases**. Website manual cases are listed in `docs/manual-test-cases.md`. API tests live in `backend/tests` and use pytest. Selenium browser tests and setup instructions are in `automation/`.
+The project’s two selected testing modules are **Login** and **Orders and Purchases**. Website manual cases are listed in `docs/manual-test-cases.md`. API tests live in `backend/tests` and use pytest. Selenium browser tests and setup instructions are in `backend/automation/`.
+

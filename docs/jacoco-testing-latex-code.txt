@@ -1,0 +1,112 @@
+\chapter{JUnit Testing and JaCoCo}
+
+\section{Scope}
+
+ShopSure uses Python FastAPI, so JUnit and JaCoCo do not measure its backend. For the compulsory Java practical, a separate \texttt{CartCalculator} class models cart operations and is tested with JUnit 5. The results in this section apply only to this Java exercise.
+
+\section{CartCalculator and JUnit Tests}
+
+\texttt{CartCalculator} supports product setup, adding and updating cart items, removal, subtotal and item-count calculations, stock checks, and cart clearing. It uses \texttt{BigDecimal} for prices and rejects unknown products, invalid quantities, negative prices, negative stock, and quantities above stock.
+
+The test class initializes two products before each test. Its six test methods cover the cases below.
+
+\begin{table}[H]
+\centering
+\caption{JUnit 5 Test Cases}
+\begin{tabularx}{\linewidth}{l X}
+\toprule
+\textbf{Test Method} & \textbf{Scenario and expected result} \\
+\midrule
+\texttt{addItemCalculatesSubtotalAndItemCount} & Add two units of p1; subtotal is 79.98, item count is 2, and the cart is not empty. \\
+\texttt{addingMoreThanStockIsRejected} & Adding 13 units when stock is 12 throws \texttt{IllegalArgumentException}. \\
+\texttt{updatingQuantityReplacesPreviousQuantity} & Change p1 quantity from 1 to 3; count is 3 and subtotal is 119.97. \\
+\texttt{removingTheOnlyItemMakesCartEmpty} & Remove the cart's only item; cart is empty and subtotal is zero. \\
+\texttt{unknownProductAndInvalidQuantityAreRejected} & Unknown product and quantity zero each throw \texttt{IllegalArgumentException}. \\
+\texttt{clearAndSetProductCoverCartResetAndValidation} & Clearing empties the cart; negative price and negative stock are rejected. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The following excerpts show the stock check and the associated JUnit assertion:
+
+\begin{lstlisting}[language=Java,caption={Cart stock validation and JUnit assertion}]
+public void addItem(String productId, int quantity) {
+    validateProductAndQuantity(productId, quantity);
+    int current = cart.getOrDefault(productId, 0);
+    if (current + quantity > stock.get(productId)) {
+        throw new IllegalArgumentException(
+            "Requested quantity exceeds available stock");
+    }
+    cart.put(productId, current + quantity);
+}
+
+@Test
+void addingMoreThanStockIsRejected() {
+    IllegalArgumentException error = assertThrows(
+        IllegalArgumentException.class,
+        () -> cart.addItem("p1", 13));
+    assertEquals("Requested quantity exceeds available stock",
+                 error.getMessage());
+}
+\end{lstlisting}
+
+The complete source files are \texttt{junit-jacoco-testing/src/main/java/edu/shopsure/CartCalculator.java} and \texttt{junit-jacoco-testing/src/test/java/edu/shopsure/CartCalculatorTest.java}.
+
+\section{JUnit Execution Results}
+
+The project records a successful Maven run with six tests passed and no failures, errors, or skipped tests. Run the tests from the Java practical directory:
+
+\begin{lstlisting}
+cd junit-jacoco-testing
+mvn clean test
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Recorded JUnit Execution Summary}
+\begin{tabularx}{0.8\linewidth}{X r}
+\toprule
+\textbf{Result} & \textbf{Count} \\
+\midrule
+Passed & 6 \\
+Failed & 0 \\
+Errors & 0 \\
+Skipped & 0 \\
+Build status & \texttt{BUILD SUCCESS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+JUnit results are written to \texttt{target/surefire-reports/}.
+
+\section{JaCoCo Coverage Results}
+
+JaCoCo is configured in \texttt{pom.xml} and generates an HTML report during \texttt{mvn clean test}. The recorded report is at \texttt{target/site/jacoco/index.html}.
+
+\begin{table}[H]
+\centering
+\caption{Recorded JaCoCo Coverage}
+\begin{tabularx}{\linewidth}{l c X}
+\toprule
+\textbf{Metric} & \textbf{Coverage} & \textbf{Interpretation} \\
+\midrule
+Instructions & 97\% (200/205) & Five bytecode instructions were not covered. \\
+Branches & 87\% (14/16) & Two decision branches were not covered. \\
+Lines & 100\% (43/43) & All executable source lines were covered. \\
+Methods & 100\% (11/11) & All methods were executed. \\
+Classes & 100\% (1/1) & The single class was executed. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Line coverage shows that each executable line ran at least once; it does not mean every possible condition was tested. Branch coverage is lower because two decision outcomes remain untested. The report can be opened after the Maven run with:
+
+\begin{lstlisting}
+Start-Process .\target\site\jacoco\index.html
+\end{lstlisting}
+
+\section{Conclusion}
+
+The practical demonstrates JUnit assertions, positive and negative cart tests, and JaCoCo analysis. The recorded line coverage is complete, while instruction and branch coverage show remaining paths for additional tests. These Java results are separate from ShopSure's Python backend and should not be presented as its code coverage.
+
+% Add the actual Maven test-output and JaCoCo-report screenshots here if required by the submission rubric.
