@@ -1,6 +1,6 @@
-# JUnit and JaCoCo Testing Practical
+# JUnit and JaCoCo Testing Module
 
-This folder contains the Java alternative for the course practical. It uses JUnit 5 to test the ShopSure cart and checkout business rules and JaCoCo to generate an HTML code-coverage report.
+This standalone Java module models cart business rules and uses JUnit 5 to test them and JaCoCo to generate an HTML code-coverage report.
 
 ## 1. Requirements
 
@@ -16,10 +16,10 @@ mvn -version
 
 ## 2. Run all JUnit tests
 
-Open PowerShell in this folder:
+Open PowerShell in this folder (`backend\junit-jacoco-testing`):
 
 ```powershell
-cd M:\programming\softwaretestingt\ShopSure\junit-jacoco-testing
+cd M:\programming\ShopSure\backend\junit-jacoco-testing
 mvn clean test
 ```
 
@@ -51,7 +51,7 @@ To print a fresh report after changing code:
 mvn clean test
 ```
 
-Read the percentage in `target/site/jacoco/index.html`. For this practical, explain:
+Read the percentages in `target/site/jacoco/index.html`. Be prepared to explain:
 
 - **Instruction coverage**: percentage of Java bytecode instructions exercised.
 - **Branch coverage**: percentage of decision branches exercised.
@@ -66,12 +66,12 @@ The latest successful run reports:
 |---|---:|
 | Instruction coverage | 97% |
 | Branch coverage | 87% |
-| Line coverage | 100% |
+| Line coverage | 97% |
 | Missed instructions | 5 of 205 |
 | Missed branches | 2 of 16 |
-| Missed lines | 0 of 43 |
+| Missed lines | 1 of 43 |
 
-This means every source line was executed at least once, while two branches remained unexecuted. The HTML report is `target/site/jacoco/index.html`.
+The uncovered line is the stock-rejection path in `CartCalculator.updateItem`; the tests check over-stock rejection for adding an item, but not for updating one. Open the HTML report at `target/site/jacoco/index.html`.
 
 ## 4. Reproduce a real defect
 

@@ -2,7 +2,7 @@
 
 ## Run environment
 
-- Date: 2026-11-29
+- Date: 2026-11-30
 - Build tool: Apache Maven
 - Test framework: JUnit 5
 - Coverage tool: JaCoCo 0.8.12
@@ -20,10 +20,10 @@
 |---|---:|---:|
 | Instructions | 200 / 205 | 97% |
 | Branches | 14 / 16 | 87% |
-| Lines | 43 / 43 | 100% |
+| Lines | 42 / 43 | 97% |
 | Methods | 11 / 11 | 100% |
 | Classes | 1 / 1 | 100% |
 
 ## Interpretation
 
-The tests cover the major ShopSure cart scenarios: subtotal calculation, item count, stock limits, quantity updates, removal, unknown products, invalid quantities, reset, and invalid product configuration. Instruction and line coverage are strong. Branch coverage is lower because a few conditions have not been exercised by the current test set.
+The tests cover the major ShopSure cart scenarios: subtotal calculation, item count, stock limits, quantity updates, removal, unknown products, invalid quantities, reset, and invalid product configuration. One line remains uncovered: rejecting an over-stock quantity in `updateItem`. The tests cover the corresponding rejection in `addItem`, but not both operations.

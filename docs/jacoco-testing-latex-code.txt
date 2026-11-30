@@ -2,7 +2,7 @@
 
 \section{Scope}
 
-ShopSure uses Python FastAPI, so JUnit and JaCoCo do not measure its backend. For the compulsory Java practical, a separate \texttt{CartCalculator} class models cart operations and is tested with JUnit 5. The results in this section apply only to this Java exercise.
+ShopSure uses Python FastAPI, so JUnit and JaCoCo do not measure its backend. A separate Java \texttt{CartCalculator} class models cart operations and is tested with JUnit 5. The results in this section apply only to this Java exercise.
 
 \section{CartCalculator and JUnit Tests}
 
@@ -50,14 +50,14 @@ void addingMoreThanStockIsRejected() {
 }
 \end{lstlisting}
 
-The complete source files are \texttt{junit-jacoco-testing/src/main/java/edu/shopsure/CartCalculator.java} and \texttt{junit-jacoco-testing/src/test/java/edu/shopsure/CartCalculatorTest.java}.
+The complete source files are \texttt{backend/junit-jacoco-testing/src/main/java/edu/shopsure/CartCalculator.java} and \texttt{backend/junit-jacoco-testing/src/test/java/edu/shopsure/CartCalculatorTest.java}.
 
 \section{JUnit Execution Results}
 
 The project records a successful Maven run with six tests passed and no failures, errors, or skipped tests. Run the tests from the Java practical directory:
 
 \begin{lstlisting}
-cd junit-jacoco-testing
+cd backend/junit-jacoco-testing
 mvn clean test
 \end{lstlisting}
 
@@ -92,14 +92,14 @@ JaCoCo is configured in \texttt{pom.xml} and generates an HTML report during \te
 \midrule
 Instructions & 97\% (200/205) & Five bytecode instructions were not covered. \\
 Branches & 87\% (14/16) & Two decision branches were not covered. \\
-Lines & 100\% (43/43) & All executable source lines were covered. \\
+Lines & 97\% (42/43) & One source line remains uncovered. \\
 Methods & 100\% (11/11) & All methods were executed. \\
 Classes & 100\% (1/1) & The single class was executed. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Line coverage shows that each executable line ran at least once; it does not mean every possible condition was tested. Branch coverage is lower because two decision outcomes remain untested. The report can be opened after the Maven run with:
+The uncovered line is the stock-rejection path in \texttt{CartCalculator.updateItem}; the tests cover the same kind of rejection in \texttt{addItem}, but not in both methods. Branch coverage is lower because two decision outcomes remain untested. The report can be opened after the Maven run with:
 
 \begin{lstlisting}
 Start-Process .\target\site\jacoco\index.html
@@ -107,6 +107,6 @@ Start-Process .\target\site\jacoco\index.html
 
 \section{Conclusion}
 
-The practical demonstrates JUnit assertions, positive and negative cart tests, and JaCoCo analysis. The recorded line coverage is complete, while instruction and branch coverage show remaining paths for additional tests. These Java results are separate from ShopSure's Python backend and should not be presented as its code coverage.
+The module demonstrates JUnit assertions, positive and negative cart tests, and JaCoCo analysis. The recorded line coverage is 97%, while instruction and branch coverage show remaining paths for additional tests. These Java results are separate from ShopSure's Python backend and should not be presented as its code coverage.
 
 % Add the actual Maven test-output and JaCoCo-report screenshots here if required by the submission rubric.
