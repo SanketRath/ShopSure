@@ -15,7 +15,7 @@ Keep the API and frontend running in separate terminals:
 ```powershell
 # Terminal 1: from the ShopSure project root
 cd backend
-.\venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
 ```powershell
@@ -29,8 +29,8 @@ In a third terminal, install dependencies and run Selenium from the backend dire
 ```powershell
 # Start at the ShopSure project root
 cd backend
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-.\venv\Scripts\python.exe -m pytest automation -v
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest automation -v
 ```
 
 Google Chrome must be installed. Selenium 4 uses Selenium Manager to locate or obtain a compatible ChromeDriver. Set `SHOP_SURE_HEADLESS=0` to show the browser while tests run. Screenshots are saved to `backend\automation\artifacts\`.
